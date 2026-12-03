@@ -1,5 +1,6 @@
 GCC := gcc
-FLAGS := -Wall
+FLAGS := -Wall -pthread
+LDFLAGS := -pthread -lrt
 
 TARGET = proxy_server
 BACKEND_TARGET = backend_dummy
@@ -10,10 +11,10 @@ BACKEND_SRCS = src/backend_dummy.c
 all: $(TARGET) $(BACKEND_TARGET)
 
 $(TARGET): $(SRCS)
-	$(GCC) $(FLAGS) $^ -o $@
+	$(GCC) $(FLAGS) $^ -o $@ $(LDFLAGS)
 
 $(BACKEND_TARGET): $(BACKEND_SRCS)
-	$(GCC) $(FLAGS) $^ -o $@
+	$(GCC) -Wall $^ -o $@
 
 .PHONY: clean
 
